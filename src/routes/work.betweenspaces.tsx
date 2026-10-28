@@ -159,7 +159,7 @@ function CaseStudy() {
           <Label>05 / Research &amp; Insights</Label>
           <Reveal><h2 className="mt-4 max-w-xl font-serif text-5xl leading-tight">So, where do these activities actually overlap?</h2></Reveal>
           <div className="relative mx-auto mt-16 aspect-[2.6/1] max-w-4xl">
-            {[["WORK", "left-0 bg-[var(--bs-venn-1)]"], ["EAT", "left-[29%] bg-[var(--bs-venn-2)]"], ["RELAX", "left-[58%] bg-[var(--bs-venn-3)]"]].map(([l, c], i) => (
+            {([["WORK", "left-0 bg-[var(--bs-venn-1)]"], ["EAT", "left-[29%] bg-[var(--bs-venn-2)]"], ["RELAX", "left-[58%] bg-[var(--bs-venn-3)]"]] as [string, string][]).map(([l, c], i) => (
               <div key={l} className={`absolute top-0 w-[42%] ${c.split(" ")[0]}`}>
                 <Reveal from={i === 0 ? "left" : i === 2 ? "right" : "scale"} delay={i * 120}>
                   <div className={`flex aspect-[1.1/1] items-center justify-center rounded-[50%] transition-transform duration-500 hover:scale-[1.04] ${c.split(" ")[1]}`}>
