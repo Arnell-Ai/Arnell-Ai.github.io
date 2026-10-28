@@ -238,16 +238,9 @@ function CaseStudy() {
             <p className="text-sm md:pt-4">I used a restrained palette and simple UI components to keep activity patterns, overlaps, and layout suggestions easy to compare.</p>
           </div>
           <Label className="mt-16 text-bs-coral">01 / Brand Identity &amp; Motion</Label>
-          <div className="mt-6 grid gap-10 md:grid-cols-2">
-            <div>
-              <Label className="text-foreground">Static Logo</Label>
-              <img src={logoStatic.url} alt="BetweenSpaces static logo" className="mt-4 w-full" loading="lazy" />
-            </div>
-            <div>
-              <p className="text-sm">The logo explores overlapping shapes as a visual reference to activities sharing the same space.</p>
-              <Label className="mt-8 text-foreground">Motion</Label>
-              <img src={logoGif.url} alt="BetweenSpaces animated logo" className="mt-4 w-full" loading="lazy" />
-            </div>
+          <div className="mt-6 max-w-xl">
+            <img src={logoGif.url} alt="BetweenSpaces animated logo" className="w-full" loading="lazy" />
+            <p className="mt-4 text-sm text-muted-foreground">The logo explores overlapping shapes as a visual reference to activities sharing the same space.</p>
           </div>
           <div className="mt-20 grid gap-10 md:grid-cols-2">
             <div className="md:col-start-2">
