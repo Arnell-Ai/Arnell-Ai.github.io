@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assetsRoot = path.join(root, "src", "assets");
 const publicAssets = path.join(root, "public", "assets");
-const basePath = "/lovable-credits-guide/";
+const basePath = "/";
 
 async function findDescriptors(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
