@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { TeaTable } from "@/components/TeaTable";
 import betweenSpaces from "@/assets/betweenspaces.png.asset.json";
 import portrait from "@/assets/xi-portrait.png.asset.json";
@@ -57,7 +57,7 @@ function Index() {
         <section id="work" className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24 md:px-10">
           <SectionLabel n="01" title="Selected Work" />
 
-          <a href="#work" className="group grid gap-8 md:grid-cols-12 md:items-end">
+          <Link to="/work/betweenspaces" className="group grid gap-8 md:grid-cols-12 md:items-end">
             <div className="overflow-hidden md:col-span-8">
               <img
                 src={betweenSpaces.url}
@@ -75,7 +75,7 @@ function Index() {
                 View case study <span className="transition-transform group-hover:translate-x-1">→</span>
               </span>
             </div>
-          </a>
+          </Link>
 
           <div className="mt-20 grid gap-8 md:grid-cols-2">
             {["02", "03"].map((n) => (
