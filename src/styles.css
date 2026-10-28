@@ -195,3 +195,9 @@
 @media (prefers-reduced-motion: reduce) {
   .steam { animation: none; opacity: 0.4; }
 }
+
+@keyframes bs-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes bs-bob { 0%,100% { transform: translate(0,0); } 50% { transform: translate(4px,-8px); } }
+@utility bs-float { animation: bs-float 6s ease-in-out infinite; }
+@utility bs-bob { animation: bs-bob 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bs-float, .bs-bob { animation: none; } }
