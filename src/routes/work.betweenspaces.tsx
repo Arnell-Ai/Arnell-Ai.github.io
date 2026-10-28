@@ -10,7 +10,6 @@ import conflict from "@/assets/bs/conflict.png.asset.json";
 import zoning from "@/assets/bs/zoning.png.asset.json";
 import guide from "@/assets/bs/guide.png.asset.json";
 import logoGif from "@/assets/bs/logo.gif.asset.json";
-import logoStatic from "@/assets/bs/logo-static.png.asset.json";
 
 export const Route = createFileRoute("/work/betweenspaces")({
   head: () => ({
@@ -239,16 +238,9 @@ function CaseStudy() {
             <p className="text-sm md:pt-4">I used a restrained palette and simple UI components to keep activity patterns, overlaps, and layout suggestions easy to compare.</p>
           </div>
           <Label className="mt-16 text-bs-coral">01 / Brand Identity &amp; Motion</Label>
-          <div className="mt-6 grid gap-10 md:grid-cols-2">
-            <div>
-              <Label className="text-foreground">Static Logo</Label>
-              <img src={logoStatic.url} alt="BetweenSpaces static logo" className="mt-4 w-full" loading="lazy" />
-            </div>
-            <div>
-              <p className="text-sm">The logo explores overlapping shapes as a visual reference to activities sharing the same space.</p>
-              <Label className="mt-8 text-foreground">Motion</Label>
-              <img src={logoGif.url} alt="BetweenSpaces animated logo" className="mt-4 w-full" loading="lazy" />
-            </div>
+          <div className="mt-6 max-w-xl">
+            <img src={logoGif.url} alt="BetweenSpaces animated logo" className="w-full" loading="lazy" />
+            <p className="mt-4 text-sm text-muted-foreground">The logo explores overlapping shapes as a visual reference to activities sharing the same space.</p>
           </div>
           <div className="mt-20 grid gap-10 md:grid-cols-2">
             <div className="md:col-start-2">
@@ -298,7 +290,22 @@ function CaseStudy() {
           </div>
           <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
             <span>BetweenSpaces · Interaction + UX Design · Spring 2026</span>
-            <Link to="/" hash="work" className="group inline-flex items-center gap-2 rounded-full border border-foreground px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-foreground hover:text-background"><span className="transition-transform group-hover:-translate-x-1">←</span> Back to all work</Link>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                title="Previous case study is coming soon"
+                className="group inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-foreground/20 px-5 py-2.5 text-sm text-muted-foreground/60"
+              >
+                <span>←</span> Previous work
+              </button>
+              <button
+                type="button"
+                title="Next case study is coming soon"
+                className="group inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-foreground/20 px-5 py-2.5 text-sm text-muted-foreground/60"
+              >
+                Next work <span>→</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -319,7 +326,7 @@ const sections = [
 const sectionIds = sections.map((x) => x[0]);
 
 function TopBar() {
-  const { active, progress } = useScrollSpy(sectionIds as unknown as string[]);
+  const { active } = useScrollSpy(sectionIds as unknown as string[]);
   const [open, setOpen] = useState(false);
   const cur = sections.find((x) => x[0] === active) ?? sections[0];
   return (
@@ -358,9 +365,6 @@ function TopBar() {
             </ol>
           </div>
         </div>
-      </div>
-      <div className="h-px w-full bg-border">
-        <div className="h-px bg-bs-coral transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
       </div>
     </header>
   );
