@@ -1,4 +1,4 @@
-import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
+import { readdir, readFile, mkdir, writeFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,20 +27,38 @@ for (const descriptorPath of descriptors) {
     throw new Error(`Invalid Lovable asset descriptor: ${descriptorPath}`);
   }
 
-  const sourceUrl = new URL(
-    descriptor.url,
-    `https://id-preview--${descriptor.project_id}.lovable.app`,
-  );
-  const response = await fetch(sourceUrl);
-  if (!response.ok) {
-    throw new Error(`Asset download failed (${response.status}): ${sourceUrl}`);
+  const filename = path.basename(descriptor.original_filename);
+  const assetPath = path.join(publicAssets, filename);
+
+  // Check if asset already exists locally
+  let assetExists = false;
+  try {
+    await stat(assetPath);
+    assetExists = true;
+  } catch {
+    assetExists = false;
   }
 
-  const filename = path.basename(descriptor.original_filename);
-  await writeFile(
-    path.join(publicAssets, filename),
-    Buffer.from(await response.arrayBuffer()),
-  );
+  if (!assetExists) {
+    // Download from Lovable CDN if not cached
+    const sourceUrl = new URL(
+      descriptor.url,
+      `https://id-preview--${descriptor.project_id}.lovable.app`,
+    );
+    const response = await fetch(sourceUrl);
+    if (!response.ok) {
+      throw new Error(`Asset download failed (${response.status}): ${sourceUrl}`);
+    }
+
+    await writeFile(
+      assetPath,
+      Buffer.from(await response.arrayBuffer()),
+    );
+    console.log(`Downloaded ${filename}`);
+  } else {
+    console.log(`Using cached ${filename}`);
+  }
+
   descriptor.url = `${basePath}assets/${filename}`;
   await writeFile(descriptorPath, `${JSON.stringify(descriptor, null, 2)}\n`);
   console.log(`Prepared ${filename}`);
