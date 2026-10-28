@@ -238,13 +238,13 @@ function CaseStudy() {
             <p className="text-sm md:pt-4">I used a restrained palette and simple UI components to keep activity patterns, overlaps, and layout suggestions easy to compare.</p>
           </div>
           <Label className="mt-16 text-bs-coral">01 / Brand Identity &amp; Motion</Label>
-          <div className="mt-6 max-w-xl">
-            <img src={logoGif.url} alt="BetweenSpaces animated logo" className="w-full" loading="lazy" />
-            <p className="mt-4 text-sm text-muted-foreground">The logo explores overlapping shapes as a visual reference to activities sharing the same space.</p>
-          </div>
-          <div className="mt-20 grid gap-10 md:grid-cols-2">
-            <div className="md:col-start-2">
-              <Label>02 / Color System</Label>
+          <div className="mt-6 grid items-center gap-10 md:grid-cols-2 md:gap-16">
+            <Reveal from="left">
+              <img src={logoGif} alt="BetweenSpaces animated logo" className="w-full" loading="lazy" />
+            </Reveal>
+            <div>
+              <p className="max-w-sm text-sm text-muted-foreground">The logo explores overlapping shapes as a visual reference to activities sharing the same space.</p>
+              <Label className="mt-10">02 / Color System</Label>
               <div className="mt-4 flex flex-wrap gap-3 text-[10px] text-muted-foreground">
                 {[["#000000", "rounded-2xl"], ["#FFFFFF", ""], ["#F9FAFB", "rounded-full"], ["#F3F4F6", ""], ["#F3F3F5", "rounded-full"], ["#E0E0E0", ""]].map(([h, r]) => (
                   <div key={h}>
