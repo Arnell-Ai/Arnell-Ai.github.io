@@ -8,7 +8,6 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
-    basepath: "/lovable-credits-guide",
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
   });
