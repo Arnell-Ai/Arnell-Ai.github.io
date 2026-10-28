@@ -1,11 +1,11 @@
 {
-  "version": 1,
-  "asset_id": "be6aa6a1-baab-4017-888f-1199edb790cc",
-  "project_id": "cd3d0494-feec-4eb6-a9f3-1a604b55de60",
-  "url": "/__l5e/assets-v1/be6aa6a1-baab-4017-888f-1199edb790cc/bs-work.png",
-  "r2_key": "a/v1/cd3d0494-feec-4eb6-a9f3-1a604b55de60/be6aa6a1-baab-4017-888f-1199edb790cc/bs-work.png",
-  "original_filename": "bs-work.png",
-  "size": 902020,
-  "content_type": "image/png",
-  "created_at": "2026-10-28T20:52:31Z"
+    "version":  1,
+    "asset_id":  "be6aa6a1-baab-4017-888f-1199edb790cc",
+    "project_id":  "cd3d0494-feec-4eb6-a9f3-1a604b55de60",
+    "url":  "/lovable-credits-guide/assets/bs-work.png",
+    "r2_key":  "a/v1/cd3d0494-feec-4eb6-a9f3-1a604b55de60/be6aa6a1-baab-4017-888f-1199edb790cc/bs-work.png",
+    "original_filename":  "bs-work.png",
+    "size":  902020,
+    "content_type":  "image/png",
+    "created_at":  "2026-10-28T20:52:31Z"
 }
