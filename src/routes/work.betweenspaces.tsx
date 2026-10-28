@@ -10,7 +10,6 @@ import conflict from "@/assets/bs/conflict.png.asset.json";
 import zoning from "@/assets/bs/zoning.png.asset.json";
 import guide from "@/assets/bs/guide.png.asset.json";
 import logoGif from "@/assets/bs/logo.gif.asset.json";
-import logoStatic from "@/assets/bs/logo-static.png.asset.json";
 
 export const Route = createFileRoute("/work/betweenspaces")({
   head: () => ({
@@ -298,7 +297,22 @@ function CaseStudy() {
           </div>
           <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
             <span>BetweenSpaces · Interaction + UX Design · Spring 2026</span>
-            <Link to="/" hash="work" className="group inline-flex items-center gap-2 rounded-full border border-foreground px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-foreground hover:text-background"><span className="transition-transform group-hover:-translate-x-1">←</span> Back to all work</Link>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                title="Previous case study is coming soon"
+                className="group inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-foreground/20 px-5 py-2.5 text-sm text-muted-foreground/60"
+              >
+                <span>←</span> Previous work
+              </button>
+              <button
+                type="button"
+                title="Next case study is coming soon"
+                className="group inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-foreground/20 px-5 py-2.5 text-sm text-muted-foreground/60"
+              >
+                Next work <span>→</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
