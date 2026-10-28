@@ -319,7 +319,7 @@ const sections = [
 const sectionIds = sections.map((x) => x[0]);
 
 function TopBar() {
-  const { active, progress } = useScrollSpy(sectionIds as unknown as string[]);
+  const { active } = useScrollSpy(sectionIds as unknown as string[]);
   const [open, setOpen] = useState(false);
   const cur = sections.find((x) => x[0] === active) ?? sections[0];
   return (
@@ -358,9 +358,6 @@ function TopBar() {
             </ol>
           </div>
         </div>
-      </div>
-      <div className="h-px w-full bg-border">
-        <div className="h-px bg-bs-coral transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
       </div>
     </header>
   );
