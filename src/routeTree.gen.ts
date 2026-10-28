@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkBetweenspacesRouteImport } from './routes/work.betweenspaces'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkBetweenspacesRoute = WorkBetweenspacesRouteImport.update({
+  id: '/work/betweenspaces',
+  path: '/work/betweenspaces',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/work/betweenspaces': typeof WorkBetweenspacesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/work/betweenspaces': typeof WorkBetweenspacesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/work/betweenspaces': typeof WorkBetweenspacesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/work/betweenspaces'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/work/betweenspaces'
+  id: '__root__' | '/' | '/work/betweenspaces'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WorkBetweenspacesRoute: typeof WorkBetweenspacesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/betweenspaces': {
+      id: '/work/betweenspaces'
+      path: '/work/betweenspaces'
+      fullPath: '/work/betweenspaces'
+      preLoaderRoute: typeof WorkBetweenspacesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WorkBetweenspacesRoute: WorkBetweenspacesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
