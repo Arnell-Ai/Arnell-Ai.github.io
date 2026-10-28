@@ -9,7 +9,7 @@ import mapping from "@/assets/bs/mapping.png.asset.json";
 import conflict from "@/assets/bs/conflict.png.asset.json";
 import zoning from "@/assets/bs/zoning.png.asset.json";
 import guide from "@/assets/bs/guide.png.asset.json";
-import logoGif from "@/assets/bs/logo.gif.asset.json";
+import logoGif from "@/assets/bs/logo-crop.gif";
 
 export const Route = createFileRoute("/work/betweenspaces")({
   head: () => ({
