@@ -240,7 +240,7 @@ function CaseStudy() {
           <Label className="mt-16 text-bs-coral">01 / Brand Identity &amp; Motion</Label>
           <div className="mt-6 grid items-center gap-10 md:grid-cols-2 md:gap-16">
             <Reveal from="left">
-              <img src={logoGif} alt="BetweenSpaces animated logo" className="w-full" loading="lazy" />
+              <img src={logoGif} alt="BetweenSpaces animated logo" className="mx-auto w-full max-w-[386px]" loading="lazy" />
             </Reveal>
             <div>
               <p className="max-w-sm text-sm text-muted-foreground">The logo explores overlapping shapes as a visual reference to activities sharing the same space.</p>

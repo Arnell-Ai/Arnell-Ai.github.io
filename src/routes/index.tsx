@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { TeaTable } from "@/components/TeaTable";
+import { Reveal, useScrollSpy } from "@/components/case-study/motion";
+import { useEffect, useState } from "react";
 import betweenSpaces from "@/assets/betweenspaces.png.asset.json";
 import portrait from "@/assets/xi-portrait.png.asset.json";
 
@@ -19,45 +21,65 @@ export const Route = createFileRoute("/")({
 
 function SectionLabel({ n, title }: { n: string; title: string }) {
   return (
-    <div className="mb-12 flex items-baseline gap-4 border-b border-border pb-4">
+    <Reveal className="mb-12 flex items-baseline gap-4 border-b border-border pb-4">
       <span className="text-xs tracking-[0.2em] text-muted-foreground">{n}</span>
       <h2 className="font-serif text-4xl md:text-5xl">{title}</h2>
-    </div>
+    </Reveal>
+  );
+}
+
+const NAV_IDS = ["top", "work", "about", "contact"];
+function SiteHeader() {
+  const { active } = useScrollSpy(NAV_IDS);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const f = () => setScrolled(window.scrollY > 12);
+    f(); window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  return (
+    <header className={`sticky top-0 z-50 transition-all duration-500 ${scrolled ? "border-b border-border bg-background/85 backdrop-blur-md" : "border-b border-transparent bg-background"}`}>
+      <div className={`mx-auto flex max-w-6xl items-center justify-between px-6 text-sm transition-all duration-500 md:px-10 ${scrolled ? "py-4" : "py-6"}`}>
+        <a href="#top" className="font-serif text-xl transition-opacity hover:opacity-70">Xi Ai</a>
+        <nav className="flex gap-6">
+          {[["Work", "work"], ["About", "about"], ["Contact", "contact"]].map(([l, id]) => (
+            <a key={id} href={`#${id}`} className={`group relative pb-1 transition-colors ${active === id ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+              {l}
+              <span className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-foreground transition-transform duration-500 ${active === id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }
 
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 text-sm md:px-10">
-        <a href="#top" className="font-serif text-xl">Xi Ai</a>
-        <nav className="flex gap-6 text-muted-foreground">
-          {[["Work", "#work"], ["About", "#about"], ["Contact", "#contact"]].map(([l, h]) => (
-            <a key={h} href={h} className="transition-colors hover:text-foreground">{l}</a>
-          ))}
-        </nav>
-      </header>
+      <SiteHeader />
 
-      <main id="top">
+      <main>
         {/* Hero */}
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-12 md:grid-cols-[1fr_1.1fr] md:px-10 md:pt-20">
+        <section id="top" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-12 px-6 pb-24 pt-12 md:grid-cols-[1fr_1.1fr] md:px-10 md:pt-20">
           <div>
-            <p className="mb-6 text-xs uppercase tracking-[0.25em] text-muted-foreground">Portfolio · 2026</p>
+            <Reveal><p className="mb-6 text-xs uppercase tracking-[0.25em] text-muted-foreground">Portfolio · 2026</p></Reveal>
+            <Reveal delay={120}>
             <h1 className="font-serif text-6xl leading-[0.95] md:text-8xl">
               Hi, I'm <em className="text-secondary-foreground/80">Xi Ai.</em>
-            </h1>
-            <p className="mt-8 max-w-sm text-lg leading-relaxed text-muted-foreground">
+            </h1></Reveal>
+            <Reveal delay={260}><p className="mt-8 max-w-sm text-lg leading-relaxed text-muted-foreground">
               I'm an Interaction Design student at ArtCenter College of Design.
-            </p>
+            </p></Reveal>
           </div>
-          <TeaTable />
+          <Reveal from="scale" delay={200}><TeaTable /></Reveal>
         </section>
 
         {/* Selected Work */}
-        <section id="work" className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24 md:px-10">
+        <section id="work" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24 md:px-10">
           <SectionLabel n="01" title="Selected Work" />
 
-          <Link to="/work/betweenspaces" className="group grid gap-8 md:grid-cols-12 md:items-end">
+          <Reveal><Link to="/work/betweenspaces" className="group grid gap-8 md:grid-cols-12 md:items-end">
             <div className="overflow-hidden md:col-span-8">
               <img
                 src={betweenSpaces.url}
@@ -75,44 +97,44 @@ function Index() {
                 View case study <span className="transition-transform group-hover:translate-x-1">→</span>
               </span>
             </div>
-          </Link>
+          </Link></Reveal>
 
           <div className="mt-20 grid gap-8 md:grid-cols-2">
-            {["02", "03"].map((n) => (
-              <div key={n} className="flex aspect-[16/10] flex-col justify-between border border-dashed border-border p-6">
+            {["02", "03"].map((n, i) => (
+              <Reveal key={n} delay={i * 150}><div className="flex aspect-[16/10] flex-col justify-between border border-dashed border-border p-6">
                 <span className="text-xs tracking-[0.2em] text-muted-foreground">{n}</span>
                 <span className="font-serif text-2xl italic text-muted-foreground/70">Still steeping…</span>
-              </div>
+              </div></Reveal>
             ))}
           </div>
         </section>
 
         {/* About */}
-        <section id="about" className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24 md:px-10">
+        <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24 md:px-10">
           <SectionLabel n="02" title="About Me" />
           <div className="grid gap-12 md:grid-cols-12 md:items-center">
-            <div className="md:col-span-5">
-              <div className="relative">
-                <div className="absolute -bottom-4 -right-4 h-full w-full bg-blush/60" />
+            <Reveal from="left" className="md:col-span-5">
+              <div className="group relative">
+                <div className="absolute -bottom-4 -right-4 h-full w-full bg-blush/60 transition-transform duration-700 group-hover:translate-x-2 group-hover:translate-y-2" />
                 <img src={portrait.url} alt="Portrait of Xi Ai" className="relative aspect-[4/5] w-full object-cover" loading="lazy" />
               </div>
-            </div>
-            <div className="space-y-6 text-lg leading-relaxed md:col-span-6 md:col-start-7">
+            </Reveal>
+            <Reveal from="right" delay={150} className="space-y-6 text-lg leading-relaxed md:col-span-6 md:col-start-7">
               <p>Outside of class, I like collecting visual references, trying out different creative tools, and turning random ideas into little experiments.</p>
               <p className="text-muted-foreground">I'm usually a quiet person, but I enjoy exploring possibilities through design.</p>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* Contact */}
-        <section id="contact" className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24 md:px-10">
+        <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24 md:px-10">
           <SectionLabel n="03" title="Contact" />
           <div className="grid gap-10 md:grid-cols-2 md:items-end">
-            <div>
+            <Reveal>
               <h3 className="font-serif text-6xl md:text-7xl">Let's talk!</h3>
               <p className="mt-6 max-w-sm text-muted-foreground">Feel free to reach out if you'd like to connect, collaborate, or just say hi.</p>
-            </div>
-            <ul className="divide-y divide-border border-y border-border">
+            </Reveal>
+            <Reveal delay={150}><ul className="divide-y divide-border border-y border-border">
               {[
                 ["Email", "xai1@inside.artcenter.edu", "mailto:xai1@inside.artcenter.edu", false],
                 ["LinkedIn", "in/anell1", "https://www.linkedin.com/in/anell1", true],
@@ -132,7 +154,7 @@ function Index() {
                   </a>
                 </li>
               ))}
-            </ul>
+            </ul></Reveal>
           </div>
         </section>
       </main>
