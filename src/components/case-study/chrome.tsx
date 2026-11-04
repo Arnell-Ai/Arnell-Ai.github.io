@@ -12,7 +12,7 @@ export function CaseTopBar({ sections, dot }: { sections: readonly CaseSection[]
   const ids = useMemo(() => sections.map((s) => s[0]), [sections]);
   const { active } = useScrollSpy(ids);
   const [open, setOpen] = useState(false);
-  const cur = sections.find((x) => x[0] === active) ?? sections[0];
+  const cur = (sections.find((x) => x[0] === active) ?? sections[0]) as CaseSection;
   return (
     <header className="sticky top-0 z-30 bg-background/90 backdrop-blur">
       <div className={`${wrap} flex items-center justify-between gap-4 py-4`}>
