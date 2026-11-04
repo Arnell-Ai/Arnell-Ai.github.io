@@ -1,6 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
-import { Reveal, CountUp, useScrollSpy } from "@/components/case-study/motion";
+import { createFileRoute } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { Reveal, CountUp } from "@/components/case-study/motion";
+import { CaseTopBar, CaseFooter } from "@/components/case-study/chrome";
 import work from "@/assets/bs/work.png.asset.json";
 import eat from "@/assets/bs/eat.png.asset.json";
 import rest from "@/assets/bs/rest.png.asset.json";
@@ -52,7 +53,7 @@ const steps = [
 function CaseStudy() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <TopBar />
+      <CaseTopBar sections={sections} dot="bg-bs-coral" />
 
       {/* Hero */}
       <section id="overview" className={`${wrap} scroll-mt-24 grid gap-12 py-16 md:grid-cols-2 md:py-24`}>
@@ -288,25 +289,7 @@ function CaseStudy() {
               <p className="mt-4 text-sm leading-relaxed">If I continued developing BetweenSpaces, I would test the layout suggestions with people living in small apartments to see how well the proposed micro-zones fit their actual routines.</p>
             </div>
           </div>
-          <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
-            <span>BetweenSpaces · Interaction + UX Design · Spring 2026</span>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                title="Previous case study is coming soon"
-                className="group inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-foreground/20 px-5 py-2.5 text-sm text-muted-foreground/60"
-              >
-                <span>←</span> Previous work
-              </button>
-              <button
-                type="button"
-                title="Next case study is coming soon"
-                className="group inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-foreground/20 px-5 py-2.5 text-sm text-muted-foreground/60"
-              >
-                Next work <span>→</span>
-              </button>
-            </div>
-          </div>
+          <CaseFooter meta="BetweenSpaces · Interaction + UX Design · Spring 2026" prev={null} next={{ to: "/work/kitchin", title: "KitchIN" }} />
         </div>
       </section>
     </div>
@@ -323,49 +306,3 @@ const sections = [
   ["identity", "07", "Visual Identity"],
   ["outcome", "08", "Outcome & Reflection"],
 ] as const;
-const sectionIds = sections.map((x) => x[0]);
-
-function TopBar() {
-  const { active } = useScrollSpy(sectionIds as unknown as string[]);
-  const [open, setOpen] = useState(false);
-  const cur = sections.find((x) => x[0] === active) ?? sections[0];
-  return (
-    <header className="sticky top-0 z-30 bg-background/90 backdrop-blur">
-      <div className={`${wrap} flex items-center justify-between gap-4 py-4`}>
-        <Link to="/" className="group inline-flex items-center gap-2 rounded-full border border-foreground/30 px-4 py-2 text-sm transition-colors hover:border-foreground hover:bg-foreground hover:text-background">
-          <span className="transition-transform group-hover:-translate-x-1">←</span> Back to Home
-        </Link>
-        <div className="relative" onMouseLeave={() => setOpen(false)}>
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            className="inline-flex items-center gap-3 rounded-full border border-foreground/30 px-4 py-2 text-sm transition-colors hover:border-foreground"
-          >
-            <span className="h-2.5 w-2.5 rounded-full bg-bs-coral" />
-            <span className="text-muted-foreground">{cur[1]}</span>
-            <span className="hidden sm:inline">{cur[2]}</span>
-            <span className={`text-xs transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
-          </button>
-          <div className={`absolute right-0 top-full w-64 pt-2 transition-all duration-300 ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"}`}>
-            <ol className="border border-border bg-popover p-2 shadow-xl">
-              {sections.map(([id, n, l]) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-2 text-sm transition-colors hover:bg-muted ${active === id ? "text-foreground" : "text-muted-foreground"}`}
-                  >
-                    <span className={`h-1.5 w-1.5 rounded-full transition-colors ${active === id ? "bg-bs-coral" : "bg-transparent"}`} />
-                    <span className="w-6 text-xs">{n}</span>
-                    {l}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </div>
-    </header>
-  );
-}
