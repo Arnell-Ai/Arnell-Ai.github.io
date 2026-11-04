@@ -67,6 +67,16 @@
   --color-bs-paper: var(--bs-paper);
   --color-bs-taupe: var(--bs-taupe);
   --color-bs-sand: var(--bs-sand);
+  --color-ki-coral: var(--ki-coral);
+  --color-ki-coral-dark: var(--ki-coral-dark);
+  --color-ki-coral-soft: var(--ki-coral-soft);
+  --color-ki-sage: var(--ki-sage);
+  --color-ki-sage-dark: var(--ki-sage-dark);
+  --color-ki-sage-light: var(--ki-sage-light);
+  --color-ki-forest: var(--ki-forest);
+  --color-ki-slate: var(--ki-slate);
+  --color-ki-paper: var(--ki-paper);
+  --color-ki-linen: var(--ki-linen);
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
@@ -120,6 +130,17 @@
   --bs-venn-1: oklch(0.72 0.07 260 / 0.75);
   --bs-venn-2: oklch(0.76 0.11 30 / 0.75);
   --bs-venn-3: oklch(0.8 0.06 175 / 0.75);
+  /* KitchIN case study */
+  --ki-coral: #e9643f;
+  --ki-coral-dark: #cb4e2d;
+  --ki-coral-soft: #f8d6c8;
+  --ki-sage: #c9d3a5;
+  --ki-sage-dark: #63754e;
+  --ki-sage-light: #e7ecd4;
+  --ki-forest: #22332a;
+  --ki-slate: #4a5566;
+  --ki-paper: #f6f0e6;
+  --ki-linen: #eee7dc;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);

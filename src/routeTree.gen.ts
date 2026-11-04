@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkBetweenspacesRouteImport } from './routes/work.betweenspaces'
+import { Route as WorkKitchinRouteImport } from './routes/work.kitchin'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const WorkBetweenspacesRoute = WorkBetweenspacesRouteImport.update({
   path: '/work/betweenspaces',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkKitchinRoute = WorkKitchinRouteImport.update({
+  id: '/work/kitchin',
+  path: '/work/kitchin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/work/betweenspaces': typeof WorkBetweenspacesRoute
+  '/work/kitchin': typeof WorkKitchinRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/work/betweenspaces': typeof WorkBetweenspacesRoute
+  '/work/kitchin': typeof WorkKitchinRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/work/betweenspaces': typeof WorkBetweenspacesRoute
+  '/work/kitchin': typeof WorkKitchinRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/work/betweenspaces'
+  fullPaths: '/' | '/work/betweenspaces' | '/work/kitchin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/work/betweenspaces'
-  id: '__root__' | '/' | '/work/betweenspaces'
+  to: '/' | '/work/betweenspaces' | '/work/kitchin'
+  id: '__root__' | '/' | '/work/betweenspaces' | '/work/kitchin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WorkBetweenspacesRoute: typeof WorkBetweenspacesRoute
+  WorkKitchinRoute: typeof WorkKitchinRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkBetweenspacesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/kitchin': {
+      id: '/work/kitchin'
+      path: '/work/kitchin'
+      fullPath: '/work/kitchin'
+      preLoaderRoute: typeof WorkKitchinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WorkBetweenspacesRoute: WorkBetweenspacesRoute,
+  WorkKitchinRoute: WorkKitchinRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

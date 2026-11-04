@@ -3,6 +3,7 @@ import { TeaTable } from "@/components/TeaTable";
 import { Reveal, useScrollSpy } from "@/components/case-study/motion";
 import { useEffect, useState } from "react";
 import betweenSpaces from "@/assets/betweenspaces.png.asset.json";
+import kitchinLogo from "@/assets/ki/logo.png.asset.json";
 import portrait from "@/assets/xi-portrait.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -100,8 +101,19 @@ function Index() {
           </Link></Reveal>
 
           <div className="mt-20 grid gap-8 md:grid-cols-2">
-            {["02", "03"].map((n, i) => (
-              <Reveal key={n} delay={i * 150}><div className="flex aspect-[16/10] flex-col justify-between border border-dashed border-border p-6">
+            <Reveal><Link to="/work/kitchin" className="group flex flex-col">
+              <div className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-ki-sage-light">
+                <img src={kitchinLogo.url} alt="KitchIN logo" className="w-[42%] transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-105" loading="lazy" />
+              </div>
+              <p className="mt-6 text-xs tracking-[0.2em] text-muted-foreground">02 — Spring 2025</p>
+              <h3 className="mt-2 font-serif text-4xl leading-none">KitchIN</h3>
+              <p className="mt-3 text-muted-foreground">A little guidance. A more confident cook.</p>
+              <span className="mt-5 inline-flex w-fit items-center gap-2 border-b border-foreground pb-1 text-sm">
+                View case study <span className="transition-transform group-hover:translate-x-1">→</span>
+              </span>
+            </Link></Reveal>
+            {["03"].map((n, i) => (
+              <Reveal key={n} delay={150 + i * 150}><div className="flex aspect-[16/10] flex-col justify-between border border-dashed border-border p-6">
                 <span className="text-xs tracking-[0.2em] text-muted-foreground">{n}</span>
                 <span className="font-serif text-2xl italic text-muted-foreground/70">Still steeping…</span>
               </div></Reveal>

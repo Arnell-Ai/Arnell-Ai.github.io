@@ -13,7 +13,7 @@ type Cup = {
 
 const cups: Cup[] = [
   { id: "01", title: "BetweenSpaces", note: "Making small spaces work for everyday life.", href: "/work/betweenspaces", color: "var(--blush)", x: 16, scale: 1 },
-  { id: "02", title: "Brewing", note: "Case study coming soon.", color: "var(--sage)", x: 39, scale: 0.86 },
+  { id: "02", title: "KitchIN", note: "A little guidance. A more confident cook.", href: "/work/kitchin", color: "var(--sage)", x: 39, scale: 0.86 },
   { id: "03", title: "Brewing", note: "Case study coming soon.", color: "var(--stone)", x: 61, scale: 0.94 },
   { id: "04", title: "Brewing", note: "Case study coming soon.", color: "var(--card)", x: 84, scale: 0.8 },
 ];
