@@ -54,6 +54,20 @@ function SiteHeader() {
   );
 }
 
+function HeroOrnament() {
+  return (
+    <div aria-hidden className="pointer-events-none relative hidden h-[420px] md:block">
+      <div className="absolute right-1 top-0 h-full w-px bg-border">
+        <span className="hero-travel absolute -left-[3px] top-0 h-1.5 w-1.5 rounded-full bg-secondary-foreground/60" />
+      </div>
+      <div className="hero-drift-a absolute right-14 top-8 h-56 w-56 rounded-full bg-blush/45 blur-2xl" />
+      <div className="hero-drift-b absolute right-0 bottom-14 h-40 w-40 rounded-full bg-sage/50 blur-2xl" />
+      <div className="hero-breathe absolute right-36 bottom-28 h-20 w-20 rounded-full bg-stone/70 blur-xl" />
+      <div className="hero-spin absolute right-6 top-20 h-52 w-52 rounded-full border border-dashed border-border" />
+    </div>
+  );
+}
+
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
