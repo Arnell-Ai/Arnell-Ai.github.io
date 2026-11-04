@@ -71,18 +71,18 @@ function Positioning() {
       {/* opportunity zone */}
       <span className="absolute left-[54%] top-[12%] h-[34%] w-[36%] rounded-[50%] bg-ki-sage-light" />
       {competitors.map((c, i) => (
-        <Reveal key={c.name} from="scale" delay={i * 120} className="absolute -translate-x-1/2 -translate-y-1/2" >
-          <div style={{ left: 0 }} className="group flex flex-col items-center gap-1">
-            <span className={`flex h-11 w-11 items-center justify-center rounded-lg text-center text-xs shadow-sm transition-transform group-hover:-translate-y-1 ${c.cls}`}>{c.tile}</span>
-            <span className="text-[10px] text-muted-foreground">{c.name}</span>
-          </div>
-        </Reveal>
-      )).map((el, i) => (
-        <div key={i} className="absolute" style={{ left: `${competitors[i].x}%`, top: `${competitors[i].y}%` }}>{el}</div>
+        <div key={c.name} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${c.x}%`, top: `${c.y}%` }}>
+          <Reveal from="scale" delay={i * 120}>
+            <div className="group flex flex-col items-center gap-1">
+              <span className={`flex h-11 w-11 items-center justify-center rounded-lg text-center text-xs shadow-sm transition-transform group-hover:-translate-y-1 ${c.cls}`}>{c.tile}</span>
+              <span className="text-[10px] text-muted-foreground">{c.name}</span>
+            </div>
+          </Reveal>
+        </div>
       ))}
-      <div className="absolute" style={{ left: "72%", top: "29%" }}>
-        <Reveal from="scale" delay={600} className="-translate-x-1/2 -translate-y-1/2">
-          <div className="ki-bob flex flex-col items-center">
+      <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: "72%", top: "29%" }}>
+        <Reveal from="scale" delay={600}>
+          <div className="bs-bob flex flex-col items-center">
             <img src={logo.url} alt="KitchIN" className="w-20 drop-shadow-sm" />
             <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.15em] text-ki-coral">KitchIN</span>
           </div>
@@ -197,7 +197,7 @@ function KitchIN() {
               <div className="relative mx-auto aspect-[4/3] w-full max-w-md">
                 <Reveal from="left" className="absolute left-0 top-0 w-[62%]">
                   <div className="flex aspect-square flex-col items-center justify-center rounded-full bg-ki-coral/80 text-ki-paper transition-transform duration-500 hover:scale-[1.03]">
-                    <span className="font-serif text-6xl"><CountUp to={64.9} />.9%</span>
+                    <span className="font-serif text-6xl"><CountUp to={64} />.9%</span>
                     <span className="mt-2 max-w-[60%] text-center text-xs">People eat mainly from takeaways</span>
                   </div>
                 </Reveal>
@@ -314,7 +314,7 @@ function KitchIN() {
           <div className="mt-16 border-t border-border pt-10">
             <p className="flex items-baseline gap-3 font-serif text-2xl"><span className="text-3xl text-ki-coral">01</span>Logo &amp; Identity</p>
             <div className="mt-8 grid items-center gap-10 md:grid-cols-2">
-              <Reveal from="scale"><img src={logo.url} alt="KitchIN logo" className="ki-bob mx-auto w-full max-w-sm" loading="lazy" /></Reveal>
+              <Reveal from="scale"><img src={logo.url} alt="KitchIN logo" className="bs-bob mx-auto w-full max-w-sm" loading="lazy" /></Reveal>
               <p className="text-sm leading-relaxed text-muted-foreground">The KitchIN logo combines a cooking pot silhouette with the project name. Placing the wordmark between the lid and the pot connects the name directly to cooking, while the rounded shapes and soft colors give the identity a casual, playful character.</p>
             </div>
           </div>
