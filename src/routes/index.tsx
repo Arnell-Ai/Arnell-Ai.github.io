@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { TeaTable } from "@/components/TeaTable";
 import { Reveal, useScrollSpy } from "@/components/case-study/motion";
 import { useEffect, useState } from "react";
 import betweenSpaces from "@/assets/betweenspaces.png.asset.json";
@@ -62,18 +61,20 @@ function Index() {
 
       <main>
         {/* Hero */}
-        <section id="top" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-12 px-6 pb-24 pt-12 md:grid-cols-[1fr_1.1fr] md:px-10 md:pt-20">
-          <div>
-            <Reveal><p className="mb-6 text-xs uppercase tracking-[0.25em] text-muted-foreground">Portfolio · 2026</p></Reveal>
-            <Reveal delay={120}>
-            <h1 className="font-serif text-6xl leading-[0.95] md:text-8xl">
-              Hi, I'm <em className="text-secondary-foreground/80">Xi Ai.</em>
-            </h1></Reveal>
-            <Reveal delay={260}><p className="mt-8 max-w-sm text-lg leading-relaxed text-muted-foreground">
-              I'm an Interaction Design student at ArtCenter College of Design.
-            </p></Reveal>
-          </div>
-          <Reveal from="scale" delay={200}><TeaTable /></Reveal>
+        <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-28 pt-16 md:px-10 md:pt-28">
+          <Reveal><p className="mb-6 text-xs uppercase tracking-[0.25em] text-muted-foreground">Portfolio · 2026</p></Reveal>
+          <Reveal delay={120}>
+          <h1 className="max-w-4xl font-serif text-6xl leading-[0.95] md:text-8xl">
+            Hi, I'm <em className="text-secondary-foreground/80">Xi Ai.</em>
+          </h1></Reveal>
+          <Reveal delay={260}><p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
+            I'm an Interaction Design student at ArtCenter College of Design.
+          </p></Reveal>
+          <Reveal delay={380}>
+            <a href="#work" className="group mt-12 inline-flex items-center gap-2 border-b border-foreground pb-1 text-sm">
+              See my work <span className="transition-transform group-hover:translate-y-0.5">↓</span>
+            </a>
+          </Reveal>
         </section>
 
         {/* Selected Work */}
