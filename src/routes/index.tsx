@@ -76,6 +76,8 @@ function Index() {
       <main>
         {/* Hero */}
         <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-28 pt-16 md:px-10 md:pt-28">
+          <div className="grid gap-8 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-7">
           <Reveal><p className="mb-6 text-xs uppercase tracking-[0.25em] text-muted-foreground">Portfolio · 2026</p></Reveal>
           <Reveal delay={120}>
           <h1 className="max-w-4xl font-serif text-6xl leading-[0.95] md:text-8xl">
@@ -89,6 +91,9 @@ function Index() {
               See my work <span className="transition-transform group-hover:translate-y-0.5">↓</span>
             </a>
           </Reveal>
+            </div>
+            <div className="md:col-span-5"><HeroOrnament /></div>
+          </div>
         </section>
 
         {/* Selected Work */}
