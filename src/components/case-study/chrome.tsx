@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { useScrollSpy } from "@/components/case-study/motion";
+import { Reveal, useScrollSpy } from "@/components/case-study/motion";
 
 export type CaseSection = readonly [id: string, n: string, label: string];
 type CaseLink = { to: "/work/betweenspaces" | "/work/kitchin"; title: string } | null;
@@ -67,5 +67,26 @@ export function CaseFooter({ meta, prev, next }: { meta: string; prev: CaseLink;
         )}
       </div>
     </div>
+  );
+}
+
+/** Shared "try it yourself" callout closing 04 / Final Experience. */
+export function PrototypeLink({ href, note = "Opens the interactive prototype in a new tab." }: { href: string; note?: string }) {
+  return (
+    <Reveal className="mt-24 flex flex-col items-start gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between md:gap-10">
+      <div>
+        <p className="font-serif text-2xl leading-snug md:text-3xl">Want to try it yourself?</p>
+        <p className="mt-2 text-sm text-muted-foreground">{note}</p>
+      </div>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group inline-flex shrink-0 items-center gap-3 rounded-full border border-foreground/40 px-6 py-3 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground hover:bg-foreground hover:text-background"
+      >
+        Explore interactive prototype
+        <span className="text-base transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+      </a>
+    </Reveal>
   );
 }

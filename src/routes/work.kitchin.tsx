@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Reveal, CountUp } from "@/components/case-study/motion";
-import { CaseTopBar, CaseFooter } from "@/components/case-study/chrome";
+import { CaseTopBar, CaseFooter, PrototypeLink } from "@/components/case-study/chrome";
 import home from "@/assets/ki/home.png.asset.json";
 import finder from "@/assets/ki/finder.png.asset.json";
 import guide from "@/assets/ki/guide.png.asset.json";
@@ -179,6 +179,7 @@ function KitchIN() {
               </div>
             ))}
           </div>
+          <PrototypeLink href="https://patent-nebula-40362362.figma.site" />
         </div>
       </section>
 
@@ -191,7 +192,7 @@ function KitchIN() {
 
           {/* 01 */}
           <div className="mt-24">
-            <p className="flex items-baseline gap-3"><span className="font-serif text-4xl text-ki-coral">01</span><Label>Secondary research</Label></p>
+            <div className="flex items-baseline gap-3"><span className="font-serif text-4xl text-ki-coral">01</span><Label>Secondary research</Label></div>
             <h3 className="mt-3 max-w-sm font-serif text-3xl">Why aren't people cooking at home?</h3>
             <div className="mt-12 grid items-center gap-12 md:grid-cols-2">
               <div className="relative mx-auto aspect-[4/3] w-full max-w-md">
@@ -222,7 +223,7 @@ function KitchIN() {
           {/* 02 */}
           <div className="mt-28 grid gap-10 md:grid-cols-[1fr_2fr]">
             <div>
-              <p className="flex items-baseline gap-3"><span className="font-serif text-4xl text-ki-coral">02</span><Label>User interviews</Label></p>
+              <div className="flex items-baseline gap-3"><span className="font-serif text-4xl text-ki-coral">02</span><Label>User interviews</Label></div>
               <h3 className="mt-3 font-serif text-3xl leading-tight">Cooking challenges go beyond recipes.</h3>
             </div>
             <div className="grid gap-x-10 sm:grid-cols-2">
@@ -242,7 +243,7 @@ function KitchIN() {
 
           {/* 03 */}
           <div className="mt-28">
-            <p className="flex items-baseline gap-3"><span className="font-serif text-4xl text-ki-coral">03</span><Label>Beginner persona</Label></p>
+            <div className="flex items-baseline gap-3"><span className="font-serif text-4xl text-ki-coral">03</span><Label>Beginner persona</Label></div>
             <h3 className="mt-3 max-w-sm font-serif text-3xl leading-tight">Designing for someone just starting out.</h3>
             <div className="mt-12 grid gap-10 md:grid-cols-[240px_1fr]">
               <Reveal from="left">
@@ -273,7 +274,7 @@ function KitchIN() {
           <div className="mt-28 grid items-center gap-10 md:grid-cols-[3fr_2fr]">
             <Reveal from="left"><Positioning /></Reveal>
             <div>
-              <p className="flex items-baseline gap-3"><span className="font-serif text-4xl text-ki-coral">04</span><Label>Competitive analysis</Label></p>
+              <div className="flex items-baseline gap-3"><span className="font-serif text-4xl text-ki-coral">04</span><Label>Competitive analysis</Label></div>
               <h3 className="mt-3 font-serif text-3xl leading-tight">Finding KitchIN's place.</h3>
               <p className="mt-5 text-sm text-muted-foreground">An opportunity emerged to bring flexible cooking support and community interaction into one experience.</p>
             </div>

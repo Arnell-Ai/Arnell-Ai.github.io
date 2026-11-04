@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Reveal, CountUp } from "@/components/case-study/motion";
-import { CaseTopBar, CaseFooter } from "@/components/case-study/chrome";
+import { CaseTopBar, CaseFooter, PrototypeLink } from "@/components/case-study/chrome";
 import work from "@/assets/bs/work.png.asset.json";
 import eat from "@/assets/bs/eat.png.asset.json";
 import rest from "@/assets/bs/rest.png.asset.json";
@@ -131,6 +131,7 @@ function CaseStudy() {
               </div>
             ))}
           </div>
+          <PrototypeLink href="https://www.figma.com/proto/lDRIN836OhbUzeLlmuLkeM/Untitled?node-id=163-207&t=kQK59MPhja4iawaC-0&scaling=min-zoom&content-scaling=fixed&page-id=163%3A206" />
         </div>
       </section>
 
