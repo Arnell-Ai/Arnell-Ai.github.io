@@ -355,7 +355,7 @@ function KitchIN() {
           <div className="mt-16 border-t border-border pt-10">
             <p className="flex items-baseline gap-3 font-serif text-2xl"><span className="text-3xl text-ki-coral">04</span>UI Components</p>
             <Reveal className="mt-8 rounded-2xl bg-ki-slate p-8 md:p-12">
-              <div className="rounded-xl bg-ki-paper p-6"><img src={components.url} alt="Ingredient chips, buttons and bottom navigation" className="w-full" loading="lazy" /></div>
+              <img src={components.url} alt="Ingredient chips, buttons and bottom navigation" className="w-full" loading="lazy" />
             </Reveal>
           </div>
         </div>
