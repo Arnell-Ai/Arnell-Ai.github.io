@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Reveal, CountUp } from "@/components/case-study/motion";
-import { CaseTopBar, CaseFooter } from "@/components/case-study/chrome";
+import { CaseTopBar, CaseFooter, PrototypeLink } from "@/components/case-study/chrome";
 import home from "@/assets/ki/home.png.asset.json";
 import finder from "@/assets/ki/finder.png.asset.json";
 import guide from "@/assets/ki/guide.png.asset.json";
@@ -179,6 +179,7 @@ function KitchIN() {
               </div>
             ))}
           </div>
+          <PrototypeLink href="https://patent-nebula-40362362.figma.site" />
         </div>
       </section>
 
