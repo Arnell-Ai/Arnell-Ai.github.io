@@ -222,3 +222,18 @@
 @utility bs-float { animation: bs-float 6s ease-in-out infinite; }
 @utility bs-bob { animation: bs-bob 5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .bs-float, .bs-bob { animation: none; } }
+
+/* Home hero ornament */
+@keyframes hero-drift-a { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-16px,-20px,0) scale(1.05); } }
+@keyframes hero-drift-b { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(18px,14px,0) scale(0.96); } }
+@keyframes hero-breathe { 0%,100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.08); } }
+@keyframes hero-travel { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: translateY(420px); opacity: 0; } }
+@keyframes hero-spin { to { transform: rotate(360deg); } }
+@utility hero-drift-a { animation: hero-drift-a 12s ease-in-out infinite; }
+@utility hero-drift-b { animation: hero-drift-b 15s ease-in-out infinite; }
+@utility hero-breathe { animation: hero-breathe 9s ease-in-out infinite; }
+@utility hero-travel { animation: hero-travel 7s ease-in-out infinite; }
+@utility hero-spin { animation: hero-spin 90s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift-a, .hero-drift-b, .hero-breathe, .hero-travel, .hero-spin { animation: none; }
+}
