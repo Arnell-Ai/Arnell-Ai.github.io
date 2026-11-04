@@ -3,7 +3,7 @@ import { TeaTable } from "@/components/TeaTable";
 import { Reveal, useScrollSpy } from "@/components/case-study/motion";
 import { useEffect, useState } from "react";
 import betweenSpaces from "@/assets/betweenspaces.png.asset.json";
-import kitchinLogo from "@/assets/ki/logo.png.asset.json";
+import kitchinPromo from "@/assets/ki/promo.png.asset.json";
 import portrait from "@/assets/xi-portrait.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -102,8 +102,13 @@ function Index() {
 
           <div className="mt-20 grid gap-8 md:grid-cols-2">
             <Reveal><Link to="/work/kitchin" className="group flex flex-col">
-              <div className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-ki-sage-light">
-                <img src={kitchinLogo.url} alt="KitchIN logo" className="w-[42%] transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-105" loading="lazy" />
+              <div className="overflow-hidden">
+                <img
+                  src={kitchinPromo.url}
+                  alt="KitchIN app showing a creamy tomato pasta recipe on a phone in a warm kitchen"
+                  className="aspect-[16/10] w-full object-cover object-[88%_center] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
               </div>
               <p className="mt-6 text-xs tracking-[0.2em] text-muted-foreground">02 — Spring 2025</p>
               <h3 className="mt-2 font-serif text-4xl leading-none">KitchIN</h3>
