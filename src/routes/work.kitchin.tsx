@@ -8,6 +8,8 @@ import guide from "@/assets/ki/guide.png.asset.json";
 import persona from "@/assets/ki/persona.png.asset.json";
 import logo from "@/assets/ki/logo.png.asset.json";
 import components from "@/assets/ki/components.png.asset.json";
+import substitution from "@/assets/ki/ingredient-substitution.png.asset.json";
+import cooking from "@/assets/ki/guided-cooking.png.asset.json";
 
 export const Route = createFileRoute("/work/kitchin")({
   head: () => ({
@@ -166,7 +168,9 @@ function KitchIN() {
           <div className="mt-20 space-y-24">
             {[
               { n: "01", k: "Recipe finder", t: "Start with what you have.", d: "Users can select ingredients they already have and find recipes that match. This makes meal planning more practical, especially for beginners who haven't learned many recipes yet.", img: finder.url },
-              { n: "02", k: "Kitchen guide", t: "Learn one skill at a time.", d: "Short, focused lessons introduce essential cooking techniques and everyday kitchen knowledge. Users can explore these guides at their own pace and build confidence through practice.", img: guide.url },
+              { n: "02", k: "Ingredient Substitution", t: "Make the most of what's available.", d: "Ingredient substitutions help users adapt recipes to what they already have, making cooking more flexible and reducing the need for extra ingredients.", img: substitution.url },
+              { n: "03", k: "Guided Cooking", t: "Guide, don't just instruct.", d: "Step-by-step guidance, timers, heat instructions, and contextual tips help beginners understand what to do and what to look for while cooking.", img: cooking.url },
+              { n: "04", k: "Kitchen guide", t: "Learn one skill at a time.", d: "Short, focused lessons introduce essential cooking techniques and everyday kitchen knowledge. Users can explore these guides at their own pace and build confidence through practice.", img: guide.url },
             ].map((s, i) => (
               <div key={s.n} className={`flex flex-col items-center gap-10 md:flex-row md:justify-between md:gap-16 ${i % 2 ? "md:flex-row-reverse" : ""}`}>
                 <Reveal from={i % 2 ? "right" : "left"} className="max-w-md">
@@ -286,20 +290,18 @@ function KitchIN() {
       <section id="decisions" className="scroll-mt-20 bg-ki-paper py-28">
         <div className={wrap}>
           <Label>06 / Design Decisions</Label>
-          <Reveal><h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">Three decisions that shaped the experience.</h2></Reveal>
+          <Reveal><h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">Four decisions that shaped the experience.</h2></Reveal>
           <p className="mt-5 max-w-xl text-muted-foreground">These decisions define how users find recipes, learn cooking skills, and exchange experiences.</p>
           <div className="mt-16 divide-y divide-border border-y border-border">
             {[
-              ["01", "Start with ingredients, not recipes.", "Instead of making users search for a dish first, the recipe finder lets them select ingredients they already have. This changes the starting point from deciding what to cook to working with what's available."],
+              ["01", "Start with ingredients, not recipes.", "By starting with ingredients users already have and offering flexible substitutions, KitchIN makes recipes more accessible and adaptable to everyday cooking situations."],
               ["02", "Break cooking knowledge into short lessons.", "The guide separates cooking basics into individual lessons, such as knife handling, heat control, and food storage. Users can focus on one skill at a time instead of navigating a long tutorial."],
               ["03", "Make sharing part of the experience.", "The community includes a simple post composer, recipe sharing, and discussion spaces. These give users ways to ask specific questions and exchange experiences beyond following instructions."],
+              ["04", "Guide, don't just instruct.", "Rather than simply listing recipe instructions, KitchIN provides contextual guidance, timers, heat instructions, and beginner-friendly tips to support users throughout the cooking process."],
             ].map(([n, t, d]) => (
-              <Reveal key={n} className="group grid gap-6 py-12 md:grid-cols-[200px_1fr]">
-                <p className="font-serif text-7xl text-ki-coral transition-transform duration-500 group-hover:translate-x-2">{n}</p>
-                <div>
-                  <h3 className="font-serif text-3xl md:text-4xl">{t}</h3>
-                  <p className="mt-4 max-w-2xl text-muted-foreground">{d}</p>
-                </div>
+              <Reveal key={n} className="group grid gap-4 py-12 md:grid-cols-2 md:gap-10">
+                <h3 className="font-serif text-3xl leading-tight"><span className="text-ki-coral">{n} — </span>{t}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{d}</p>
               </Reveal>
             ))}
           </div>
@@ -366,17 +368,21 @@ function KitchIN() {
       <section id="outcome" className="scroll-mt-20 bg-ki-linen py-28">
         <div className={wrap}>
           <Label>08 / Outcome &amp; Reflection</Label>
-          <Reveal><h2 className="mt-4 max-w-4xl font-serif text-5xl leading-tight md:text-6xl">From an early concept to a cohesive mobile experience.</h2></Reveal>
+          <Reveal><h2 className="mt-4 max-w-4xl font-serif text-5xl leading-tight md:text-6xl">From finding recipes to cooking with confidence.</h2></Reveal>
           <div className="mt-14 max-w-2xl">
             <Label>Outcome</Label>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">KitchIN evolved from an early concept into a more cohesive mobile experience. The redesigned interface brings its core features together through a consistent visual system and clearer navigation.</p>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">KitchIN evolved from a recipe and learning platform into a more supportive cooking experience. The refined prototype introduces ingredient substitutions and contextual cooking guidance, designed to help beginners navigate everyday limitations and approach cooking with greater confidence.</p>
           </div>
           <div className="mt-24 grid gap-10 md:grid-cols-2">
             <div>
               <Label>Reflection</Label>
-              <h3 className="mt-4 font-serif text-4xl leading-tight">Revisiting my first steps in interface design.</h3>
+              <h3 className="mt-4 font-serif text-4xl leading-tight">Supporting beginners beyond the recipe.</h3>
             </div>
-            <p className="text-lg leading-relaxed text-muted-foreground md:pt-8">KitchIN was one of my earliest interface design projects. Revisiting it after gaining more design experience helped me recognize what I would approach differently today, especially in visual hierarchy, layout, and consistency. Rather than keeping the original design, I used this opportunity to rethink how the experience should come together.</p>
+            <div className="space-y-6 text-lg leading-relaxed text-muted-foreground md:pt-8">
+              <p>Revisiting KitchIN helped me realize that improving an interface goes beyond visual consistency. A more meaningful improvement comes from understanding where users struggle and providing support at those moments.</p>
+              <p>Rather than simply presenting recipes, I wanted to explore how design could help beginners make decisions throughout the cooking process.</p>
+              <p>If I continued developing KitchIN, I would expand the ingredient substitution logic and test the guided cooking experience with beginner cooks in real kitchen environments.</p>
+            </div>
           </div>
           <CaseFooter meta="KitchIN · Interaction + UX Design · Spring 2025" prev={{ to: "/work/betweenspaces", title: "BetweenSpaces" }} next={null} />
         </div>
