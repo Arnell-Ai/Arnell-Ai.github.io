@@ -39,9 +39,9 @@ function Label({ children, className = "text-bs-coral" }: { children: ReactNode;
 
 function Phone({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
-    <div className={`relative w-[260px] rounded-[2.6rem] bg-bs-ink p-[10px] shadow-2xl transition-transform duration-500 hover:-translate-y-2 md:w-[280px] ${className}`}>
-      <div className="absolute left-1/2 top-[10px] z-10 h-6 w-24 -translate-x-1/2 rounded-b-2xl bg-bs-ink" />
-      <div className="aspect-[671/1268] overflow-hidden rounded-[2rem] bg-bs-paper">
+    <div className={`relative w-[260px] rounded-[2.9rem] bg-bs-ink p-[8px] shadow-2xl ring-1 ring-foreground/10 transition-transform duration-500 hover:-translate-y-2 md:w-[280px] ${className}`}>
+      <div className="absolute left-1/2 top-[8px] z-10 h-[25px] w-[92px] -translate-x-1/2 rounded-b-[18px] bg-bs-ink" />
+      <div className="aspect-[390/844] overflow-hidden rounded-[2.35rem] bg-bs-paper">
         <img src={src} alt={alt} className="h-full w-full object-contain" loading="lazy" />
       </div>
     </div>
