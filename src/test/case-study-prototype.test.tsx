@@ -10,7 +10,7 @@ import { routeTree } from "@/routeTree.gen";
 const PROTOTYPES = [
   {
     path: "/work/betweenspaces",
-    href: "https://www.figma.com/proto/lDRIN836OhbUzeLlmuLkeM/Untitled?node-id=163-207&t=kQK59MPhja4iawaC-0&scaling=min-zoom&content-scaling=fixed&page-id=163%3A206",
+    href: "https://chest-binary-77067706.figma.site",
   },
   { path: "/work/kitchin", href: "https://patent-nebula-40362362.figma.site" },
 ] as const;

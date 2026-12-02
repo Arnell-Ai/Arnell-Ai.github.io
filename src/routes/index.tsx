@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal, useScrollSpy } from "@/components/case-study/motion";
 import { useEffect, useState } from "react";
-import betweenSpaces from "@/assets/betweenspaces.png.asset.json";
+import betweenSpaces from "@/assets/betweenspaces-v2.png.asset.json";
 import kitchinPromo from "@/assets/ki/promo.png.asset.json";
 import portrait from "@/assets/xi-portrait.png.asset.json";
 
