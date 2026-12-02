@@ -5,11 +5,12 @@ import { CaseTopBar, CaseFooter, PrototypeLink } from "@/components/case-study/c
 import work from "@/assets/bs/work.png.asset.json";
 import eat from "@/assets/bs/eat.png.asset.json";
 import rest from "@/assets/bs/rest.png.asset.json";
-import suggestions from "@/assets/bs/suggestions.png.asset.json";
-import mapping from "@/assets/bs/mapping.png.asset.json";
-import conflict from "@/assets/bs/conflict.png.asset.json";
-import zoning from "@/assets/bs/zoning.png.asset.json";
-import guide from "@/assets/bs/guide.png.asset.json";
+import overview from "@/assets/bs/overview.png.asset.json";
+import activitySchedule from "@/assets/bs/activity-schedule.png.asset.json";
+import spaceEditor from "@/assets/bs/space-editor.png.asset.json";
+import overlapAnalysis from "@/assets/bs/overlap-analysis.png.asset.json";
+import adaptiveLayout from "@/assets/bs/adaptive-layout.png.asset.json";
+import uiComponents from "@/assets/bs/ui-components.png.asset.json";
 import logoGif from "@/assets/bs/logo-crop.gif";
 
 export const Route = createFileRoute("/work/betweenspaces")({
@@ -21,6 +22,10 @@ export const Route = createFileRoute("/work/betweenspaces")({
       { property: "og:description", content: "Making small spaces work for everyday life." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" },
+      { rel: "stylesheet", href: "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" },
     ],
   }),
   component: CaseStudy,
@@ -36,18 +41,18 @@ function Phone({ src, alt, className = "" }: { src: string; alt: string; classNa
   return (
     <div className={`relative w-[260px] rounded-[2.6rem] bg-bs-ink p-[10px] shadow-2xl transition-transform duration-500 hover:-translate-y-2 md:w-[280px] ${className}`}>
       <div className="absolute left-1/2 top-[10px] z-10 h-6 w-24 -translate-x-1/2 rounded-b-2xl bg-bs-ink" />
-      <div className="aspect-[440/900] overflow-hidden rounded-[2rem] bg-bs-paper">
-        <img src={src} alt={alt} className="w-full object-cover object-top" loading="lazy" />
+      <div className="aspect-[671/1268] overflow-hidden rounded-[2rem] bg-bs-paper">
+        <img src={src} alt={alt} className="h-full w-full object-contain" loading="lazy" />
       </div>
     </div>
   );
 }
 
 const steps = [
-  { n: "01", t: "Map Your Activities", d: "Choose your daily activities and mark when they happen in your space.", img: mapping.url, alt: "Activity Mapping screen" },
-  { n: "02", t: "Find Overlaps", d: "See where different activities compete for the same area.", img: conflict.url, alt: "Conflict Detection screen" },
-  { n: "03", t: "Explore a Layout", d: "Explore micro-zone layouts based on your activity patterns.", img: zoning.url, alt: "Behavior-Based Zoning screen" },
-  { n: "04", t: "Adjust", d: "Refine the suggested layout to fit your own routines.", img: guide.url, alt: "Implementation Guide screen" },
+  { n: "01", t: "Map Your Activities", d: "Define your daily activities and when they happen, making your routines the starting point for space planning.", img: activitySchedule.url, alt: "Map Your Activities screen" },
+  { n: "02", t: "Shape Your Space", d: "Place, move, and resize activity zones to reflect how you actually use your room.", img: spaceEditor.url, alt: "Shape Your Space screen" },
+  { n: "03", t: "Understand Overlaps", d: "Distinguish shared spaces from potential conflicts by analyzing where and when activities overlap.", img: overlapAnalysis.url, alt: "Understand Overlaps screen" },
+  { n: "04", t: "Explore Adaptive Layouts", d: "Explore zoning suggestions informed by your activities, schedules, and spatial arrangements, with practical guidance for everyday living.", img: adaptiveLayout.url, alt: "Explore Adaptive Layouts screen" },
 ];
 
 function CaseStudy() {
@@ -67,7 +72,7 @@ function CaseStudy() {
         <div className="relative flex justify-center bg-bs-mint py-10">
           <span className="bs-bob absolute right-8 top-6 h-7 w-7 rounded-full bg-bs-sun" />
           <span className="bs-bob absolute bottom-6 left-10 h-4 w-4 rounded-full bg-bs-coral [animation-delay:-2s]" />
-          <Reveal from="scale" delay={150}><Phone src={suggestions.url} alt="Zone Suggestions screen" className="bs-float" /></Reveal>
+          <Reveal from="scale" delay={150}><Phone src={overview.url} alt="Adaptive layout recommendations screen" className="bs-float" /></Reveal>
         </div>
       </section>
 
@@ -119,7 +124,7 @@ function CaseStudy() {
         <div className={wrap}>
           <Label>04 / Final Experience</Label>
           <Reveal><h2 className="mt-4 max-w-4xl font-serif text-5xl leading-tight md:text-6xl">From overlapping activities to a space that adapts to you.</h2></Reveal>
-          <p className="mt-4 max-w-lg text-muted-foreground">BetweenSpaces brings activity mapping, overlap detection, and flexible layout suggestions into one planning flow.</p>
+          <p className="mt-4 max-w-lg text-muted-foreground">BetweenSpaces connects daily activities, editable micro-zones, and dynamic spatial analysis to help users explore layouts that adapt to their routines.</p>
           <div className="mt-20 space-y-16 md:space-y-0">
             {steps.map((s, i) => (
               <div key={s.n} className={`flex flex-col items-center gap-8 md:flex-row md:justify-between md:gap-16 ${i % 2 ? "md:flex-row-reverse md:-mt-24" : i ? "md:-mt-24" : ""}`}>
@@ -219,8 +224,9 @@ function CaseStudy() {
           <div className="mt-8 divide-y divide-foreground/30">
             {[
               ["01 — Start with activities, not furniture.", "Users define what they do in their space before exploring layout suggestions."],
-              ["02 — Create zones without creating rooms.", "Flexible micro-zones help distinguish activities without requiring physical walls or additional space."],
-              ["03 — Suggest, then let users adjust.", "Layout suggestions provide a starting point rather than one fixed solution, allowing users to adapt the plan to their routines."],
+              ["02 — Create zones without creating rooms.", "Flexible, movable, and resizable micro-zones help users define different activities without requiring physical walls or additional space."],
+              ["03 — Suggest, then let users adjust.", "Layout suggestions respond to users' activities, schedules, and spatial arrangements, offering flexible alternatives rather than one fixed solution."],
+              ["04 — Not every overlap is a conflict.", "Activities can share the same physical space at different times. By distinguishing shared spaces from potential conflicts, BetweenSpaces helps users make better use of limited space without unnecessary separation."],
             ].map(([t, d]) => (
               <Reveal key={t} className="grid gap-4 py-12 md:grid-cols-2">
                 <h3 className="font-serif text-3xl leading-tight">{t}</h3>
@@ -236,39 +242,62 @@ function CaseStudy() {
         <div className={wrap}>
           <Label>07 / Visual Identity &amp; Design System</Label>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
-            <Reveal><h2 className="font-serif text-5xl leading-tight">A visual system built around clarity and structure.</h2></Reveal>
-            <p className="text-sm md:pt-4">I used a restrained palette and simple UI components to keep activity patterns, overlaps, and layout suggestions easy to compare.</p>
+            <Reveal><h2 className="font-serif text-5xl leading-tight">A balance between spatial clarity and everyday warmth.</h2></Reveal>
+            <p className="text-sm leading-relaxed md:pt-4">I refined the visual system with warm neutrals, muted colors, and expressive typography to balance the precision of spatial planning with the softness of everyday living.</p>
           </div>
-          <Label className="mt-16 text-bs-coral">01 / Brand Identity &amp; Motion</Label>
-          <div className="mt-6 grid items-center gap-10 md:grid-cols-2 md:gap-16">
-            <Reveal from="left">
-              <img src={logoGif} alt="BetweenSpaces animated logo" className="mx-auto w-full max-w-[386px]" loading="lazy" />
+
+          <div className="mt-16 border-t border-border pt-10">
+            <p className="flex items-baseline gap-3 font-serif text-2xl"><span className="text-3xl text-bs-coral">01</span>Brand Identity &amp; Motion</p>
+            <div className="mt-8 grid items-center gap-10 md:grid-cols-2 md:gap-16">
+              <Reveal from="left">
+                <img src={logoGif} alt="BetweenSpaces animated logo" className="mx-auto w-full max-w-[386px]" loading="lazy" />
+              </Reveal>
+              <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">The logo explores overlapping shapes as a visual reference to activities sharing the same space.</p>
+            </div>
+          </div>
+
+          <div className="mt-16 border-t border-border pt-10">
+            <p className="flex items-baseline gap-3 font-serif text-2xl"><span className="text-3xl text-bs-coral">02</span>Color System</p>
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+              {[
+                ["Warm White", "#F7F5F0", "bg-bs-app-warm-white"],
+                ["Soft Stone", "#E8E5DE", "bg-bs-app-soft-stone"],
+                ["Muted Sage", "#789384", "bg-bs-app-muted-sage"],
+                ["Warm Clay", "#BD987D", "bg-bs-app-warm-clay"],
+                ["Charcoal", "#292F2C", "bg-bs-app-charcoal"],
+              ].map(([name, hex, color], i) => (
+                <Reveal key={name} delay={i * 80} className="group">
+                  <div className={`aspect-[9/10] border border-border/60 transition-transform duration-500 group-hover:-translate-y-1.5 ${color}`} />
+                  <p className="mt-3 font-serif text-lg">{name}</p>
+                  <p className="text-[10px] text-muted-foreground">{hex}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-16 border-t border-border pt-10">
+            <p className="flex items-baseline gap-3 font-serif text-2xl"><span className="text-3xl text-bs-coral">03</span>Typography</p>
+            <div className="mt-8 grid gap-10 md:grid-cols-2">
+              <div className="border-t border-foreground pt-5">
+                <Label>Display Typeface</Label>
+                <p className="mt-6 font-bs-display text-6xl leading-none">Fraunces</p>
+                <p className="mt-6 text-sm">Warm, organic, and expressive.</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Used for brand titles, major headings, and zoning strategy names.</p>
+              </div>
+              <div className="border-t border-foreground pt-5">
+                <Label>Functional Typeface</Label>
+                <p className="mt-6 font-bs-functional text-6xl leading-none">Satoshi</p>
+                <p className="mt-6 font-bs-functional text-sm">Clear, modern, and approachable.</p>
+                <p className="mt-2 font-bs-functional text-xs leading-relaxed text-muted-foreground">Used for body text, buttons, labels, and interface elements.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16 border-t border-border pt-10">
+            <p className="flex items-baseline gap-3 font-serif text-2xl"><span className="text-3xl text-bs-coral">04</span>Selected UI Components</p>
+            <Reveal className="mt-8 rounded-2xl bg-bs-paper p-4 md:p-8">
+              <img src={uiComponents.url} alt="Activity selection cards, input fields, action buttons, recommendation cards, and activity scheduling matrix" className="h-auto w-full object-contain" loading="lazy" />
             </Reveal>
-            <div>
-              <p className="max-w-sm text-sm text-muted-foreground">The logo explores overlapping shapes as a visual reference to activities sharing the same space.</p>
-              <Label className="mt-10">02 / Color System</Label>
-              <div className="mt-4 flex flex-wrap gap-3 text-[10px] text-muted-foreground">
-                {[["#000000", "rounded-2xl"], ["#FFFFFF", ""], ["#F9FAFB", "rounded-full"], ["#F3F4F6", ""], ["#F3F3F5", "rounded-full"], ["#E0E0E0", ""]].map(([h, r]) => (
-                  <div key={h}>
-                    <div className={`h-14 w-14 border border-border ${r}`} style={{ backgroundColor: h }} />
-                    <p className="mt-1">{h}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <Label className="mt-16">03 / Selected UI Components</Label>
-          <div className="mt-4 grid gap-6 md:grid-cols-[1fr_1fr_1fr] md:items-start">
-            <div className="flex gap-3">
-              <span className="flex-1 rounded-md border border-border bg-bs-paper py-3 text-center text-sm">‹ Previous</span>
-              <span className="flex-1 rounded-md bg-foreground py-3 text-center text-sm text-background">Next ›</span>
-            </div>
-            {[["2", "Exercise + Exercise", "Low Density", "2 activities occupying the same spatial zone"], ["3", "Work + Study + Relax", "Medium Density", "3 activities occupying the same spatial zone"]].map(([n, t, d, s]) => (
-              <div key={t} className="flex gap-3 rounded-md border border-border bg-bs-paper p-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-foreground/40 bg-muted text-xs">{n}</span>
-                <div className="text-sm"><p>{t} <span className="text-muted-foreground">• {d}</span></p><p className="mt-1 text-xs text-muted-foreground">{s}</p></div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -281,13 +310,15 @@ function CaseStudy() {
             <div>
               <Label className="text-muted-foreground">Outcome</Label>
               <h3 className="mt-3 font-serif text-4xl leading-tight">Turning behavior into a new way to plan small spaces.</h3>
-              <p className="mt-6 text-sm leading-relaxed">The final prototype connects activity mapping, overlap detection, and flexible layout suggestions in one flow. Users can explore different ways to organize a small space around their daily routines.</p>
+              <p className="mt-6 text-sm leading-relaxed">The refined prototype connects room setup, activity mapping, editable micro-zones, and dynamic overlap analysis in one planning flow.</p>
+              <p className="mt-4 text-sm leading-relaxed">Users can explore adaptive layout suggestions based on their own activities, schedules, and spatial arrangements, making the planning experience more personal and flexible.</p>
             </div>
             <div>
               <Label className="text-muted-foreground">Reflection</Label>
               <h3 className="mt-3 font-serif text-4xl leading-tight">Designing for behavior changed how I approached space.</h3>
               <p className="mt-6 text-sm leading-relaxed">This project taught me to look beyond furniture placement and focus on the activities a space needs to support. Moving from a home inspiration concept to an activity-first planning tool helped me define a more specific design problem.</p>
-              <p className="mt-4 text-sm leading-relaxed">If I continued developing BetweenSpaces, I would test the layout suggestions with people living in small apartments to see how well the proposed micro-zones fit their actual routines.</p>
+              <p className="mt-4 text-sm leading-relaxed">Refining the prototype also showed me the importance of connecting user inputs to meaningful design outcomes. I moved beyond static layout suggestions to explore how spatial and temporal relationships could inform more personalized recommendations.</p>
+              <p className="mt-4 text-sm leading-relaxed">The current prototype uses rule-based analysis. If I continued developing BetweenSpaces, I would improve the recommendation logic and test the proposed micro-zones with people living in small apartments.</p>
             </div>
           </div>
           <CaseFooter meta="BetweenSpaces · Interaction + UX Design · Spring 2026" prev={null} next={{ to: "/work/kitchin", title: "KitchIN" }} />

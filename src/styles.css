@@ -67,6 +67,11 @@
   --color-bs-paper: var(--bs-paper);
   --color-bs-taupe: var(--bs-taupe);
   --color-bs-sand: var(--bs-sand);
+  --color-bs-app-warm-white: var(--bs-app-warm-white);
+  --color-bs-app-soft-stone: var(--bs-app-soft-stone);
+  --color-bs-app-muted-sage: var(--bs-app-muted-sage);
+  --color-bs-app-warm-clay: var(--bs-app-warm-clay);
+  --color-bs-app-charcoal: var(--bs-app-charcoal);
   --color-ki-coral: var(--ki-coral);
   --color-ki-coral-dark: var(--ki-coral-dark);
   --color-ki-coral-soft: var(--ki-coral-soft);
@@ -127,6 +132,11 @@
   --bs-paper: oklch(0.99 0.008 95);
   --bs-taupe: oklch(0.86 0.018 85);
   --bs-sand: oklch(0.94 0.017 80);
+  --bs-app-warm-white: #f7f5f0;
+  --bs-app-soft-stone: #e8e5de;
+  --bs-app-muted-sage: #789384;
+  --bs-app-warm-clay: #bd987d;
+  --bs-app-charcoal: #292f2c;
   --bs-venn-1: oklch(0.72 0.07 260 / 0.75);
   --bs-venn-2: oklch(0.76 0.11 30 / 0.75);
   --bs-venn-3: oklch(0.8 0.06 175 / 0.75);
@@ -222,6 +232,9 @@
 @utility bs-float { animation: bs-float 6s ease-in-out infinite; }
 @utility bs-bob { animation: bs-bob 5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .bs-float, .bs-bob { animation: none; } }
+
+@utility font-bs-display { font-family: "Fraunces", Georgia, serif; }
+@utility font-bs-functional { font-family: "Satoshi", "Manrope", system-ui, sans-serif; }
 
 /* Home hero ornament */
 @keyframes hero-drift-a { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-16px,-20px,0) scale(1.05); } }
