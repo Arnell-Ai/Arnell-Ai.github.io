@@ -9,6 +9,9 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Route changes must not sweep through (and reveal) the new page's sections.
+    // Same-page anchors still use the stylesheet's smooth scrolling.
+    scrollRestorationBehavior: "instant",
     defaultPreloadStaleTime: 0,
   });
 
