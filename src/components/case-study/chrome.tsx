@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Reveal, useScrollSpy } from "@/components/case-study/motion";
+import { Button } from "@/components/ui/button";
 
 export type CaseSection = readonly [id: string, n: string, label: string];
 type CaseLink = { to: "/work/betweenspaces" | "/work/kitchin"; title: string } | null;
@@ -47,25 +48,24 @@ export function CaseTopBar({ sections, dot }: { sections: readonly CaseSection[]
 
 const btn = "group inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm transition-colors";
 const on = `${btn} border-foreground/40 hover:border-foreground hover:bg-foreground hover:text-background`;
-const off = `${btn} cursor-not-allowed border-foreground/20 text-muted-foreground/60`;
 
 /** Shared case-study footer with previous / next work navigation. */
 export function CaseFooter({ meta, prev, next }: { meta: string; prev: CaseLink; next: CaseLink }) {
   return (
     <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
       <span>{meta}</span>
-      <div className="flex items-center gap-3">
-        {prev ? (
-          <Link to={prev.to} title={prev.title} className={on}><span className="transition-transform group-hover:-translate-x-1">←</span> Previous work</Link>
-        ) : (
-          <button type="button" title="This is the first case study" className={off}><span>←</span> Previous work</button>
+      <nav aria-label="Other case studies" className="flex flex-wrap items-center gap-3">
+        {prev && (
+          <Button asChild variant="outline" className={`${on} h-auto whitespace-normal text-foreground shadow-none`}>
+            <Link to={prev.to} title={prev.title}><span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span> Previous work · {prev.title}</Link>
+          </Button>
         )}
-        {next ? (
-          <Link to={next.to} title={next.title} className={on}>Next work <span className="transition-transform group-hover:translate-x-1">→</span></Link>
-        ) : (
-          <button type="button" title="Next case study is coming soon" className={off}>Next work <span>→</span></button>
+        {next && (
+          <Button asChild variant="outline" className={`${on} h-auto whitespace-normal text-foreground shadow-none`}>
+            <Link to={next.to} title={next.title}>Next work · {next.title} <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></Link>
+          </Button>
         )}
-      </div>
+      </nav>
     </div>
   );
 }

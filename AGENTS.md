@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep case-study footer navigation in the shared CaseFooter and render only supplied destinations; this prevents dead-end controls and keeps project browsing consistent.

@@ -120,9 +120,9 @@ function Index() {
             </div>
           </Link></Reveal>
 
-          <div className="mt-20 grid gap-8 md:grid-cols-2">
-            <Reveal><Link to="/work/kitchin" className="group flex flex-col">
-              <div className="overflow-hidden">
+          <div className="mt-20">
+            <Reveal><Link to="/work/kitchin" className="group grid gap-8 md:grid-cols-12 md:items-end">
+              <div className="overflow-hidden md:col-span-8">
                 <img
                   src={kitchinPromo.url}
                   alt="KitchIN app showing a creamy tomato pasta recipe on a phone in a warm kitchen"
@@ -130,19 +130,15 @@ function Index() {
                   loading="lazy"
                 />
               </div>
-              <p className="mt-6 text-xs tracking-[0.2em] text-muted-foreground">02 — Spring 2025</p>
-              <h3 className="mt-2 font-serif text-4xl leading-none">KitchIN</h3>
+              <div className="md:col-span-4 md:pb-2">
+              <p className="text-xs tracking-[0.2em] text-muted-foreground">02 — Spring 2025</p>
+              <h3 className="mt-3 font-serif text-5xl leading-none">KitchIN</h3>
               <p className="mt-3 text-muted-foreground">A little guidance. A more confident cook.</p>
               <span className="mt-5 inline-flex w-fit items-center gap-2 border-b border-foreground pb-1 text-sm">
                 View case study <span className="transition-transform group-hover:translate-x-1">→</span>
               </span>
+              </div>
             </Link></Reveal>
-            {["03"].map((n, i) => (
-              <Reveal key={n} delay={150 + i * 150}><div className="flex aspect-[16/10] flex-col justify-between border border-dashed border-border p-6">
-                <span className="text-xs tracking-[0.2em] text-muted-foreground">{n}</span>
-                <span className="font-serif text-2xl italic text-muted-foreground/70">Still steeping…</span>
-              </div></Reveal>
-            ))}
           </div>
         </section>
 
